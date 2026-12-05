@@ -8,7 +8,7 @@ breaking change bumps the minor across the editor, the engine and every
 package together, so a package with no changes of its own is still released
 alongside one that has them.
 
-## Unreleased
+## 0.50.0
 
 ### Added
 - **Audio assets.** An `Audio` asset is a sound the editor compiled for the
@@ -40,6 +40,8 @@ alongside one that has them.
   game and the device show the same level. Tactility is the first.
 
 ### Changed
+- `minEngine` 0.50.0: uses what is new in engine 0.50.0, so an older editor keeps
+  this package's previous version.
 - **`IDekiAudio` is an output now**: `GetSampleRate`, `GetChannels`, `Start`,
   `Stop` and `IsRunning` replace `PlayPCM`, `SetVolume` and `IsPlaying`. An
   output becomes the current one with `AudioOutput::SetCurrent`, which
