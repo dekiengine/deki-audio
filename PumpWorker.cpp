@@ -14,7 +14,8 @@
 namespace DekiAudio
 {
 
-bool PumpWorker::Start(const char* name, int channels, size_t chunkFrames, WriteFn write, void* context)
+bool PumpWorker::Start([[maybe_unused]] const char* name, int channels, size_t chunkFrames, WriteFn write,
+                       void* context)
 {
     Stop();
     if (!write || chunkFrames == 0 || channels < 1 || channels > 2)
@@ -40,8 +41,6 @@ bool PumpWorker::Start(const char* name, int channels, size_t chunkFrames, Write
     cfg.thread_name = name;
     cfg.stack_size = 4096;
     esp_pthread_set_cfg(&cfg);
-#else
-    (void)name;
 #endif
     m_Thread = std::thread([this] { Run(); });
 #if DEKI_AUDIO_PIN_THREAD

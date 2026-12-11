@@ -21,7 +21,7 @@ using namespace DekiAudio;
 
 extern "C"
 {
-    DEKI_AUDIO_API int DekiAudioEnsureRegistered(void)
+    DEKI_AUDIO_API int DekiAudioEnsureRegistered()
     {
         if (s_AudioRegistered)
         {
@@ -32,11 +32,11 @@ extern "C"
         return ::DekiAudioGetAutoComponentCount();
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki Audio Package";
     }
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -44,17 +44,17 @@ extern "C"
         return "0.0.0-dev";
 #endif
     }
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         DekiAudioInitSystem();
         return 0;
     }
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         DekiAudioShutdownSystem();
         s_AudioRegistered = false;
     }
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiAudioGetAutoComponentCount();
     }
@@ -62,7 +62,7 @@ extern "C"
     {
         return ::DekiAudioGetAutoComponentMeta(index);
     }
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiAudioEnsureRegistered();
     }

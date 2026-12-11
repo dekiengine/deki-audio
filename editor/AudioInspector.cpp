@@ -93,9 +93,8 @@ public:
     }
     int GetExtensionCount() const override { return 3; }
 
-    void OnInspectorGUI(const std::string& assetPath, const std::string& assetGuid) override
+    void OnInspectorGUI(const std::string& assetPath, [[maybe_unused]] const std::string& assetGuid) override
     {
-        (void)assetGuid;
         auto* pipeline = DekiEditor::AssetPipeline::Instance();
         if (!pipeline)
         {
